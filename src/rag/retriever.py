@@ -1,20 +1,3 @@
-"""TF-IDF retriever using an inverted index (pure numpy + stdlib).
-
-scikit-learn is intentionally avoided (its scipy native DLLs are blocked by an
-Application Control policy on the target Windows host). This is a small, correct
-implementation using an **inverted index**:
-
-  * Tokenize on word boundaries (\\w+), lowercased.
-  * 1-2 gram bag of words.
-  * sublinear tf: 1 + log(count).
-  * Smoothed idf: log((1 + N) / (1 + df)) + 1.
-  * L2-normalized document vectors; cosine similarity computed via an inverted
-    index (term -> [(doc_row, weight), ...]) so retrieval is O(|query terms|),
-    not O(N*V). Storage is sparse (~MB, not GB).
-
-The index is persisted to disk (inverted index json + idf + chunk metadata) so
-ingest runs once and queries are instant.
-"""
 from __future__ import annotations
 
 import json
