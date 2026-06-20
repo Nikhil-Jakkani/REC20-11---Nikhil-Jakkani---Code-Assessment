@@ -1,0 +1,5 @@
+# Runtime deps. Kept minimal on purpose.
+# NOTE: scikit-learn/scipy are NOT used because their native DLLs are blocked
+# by Application Control policies on some Windows hosts. TF-IDF + cosine
+# similarity are implemented in pure numpy instead (see src/rag/retriever.py).
+numpy>=1.26

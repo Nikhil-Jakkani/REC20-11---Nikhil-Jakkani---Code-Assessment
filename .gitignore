@@ -1,0 +1,27 @@
+# Secrets - NEVER commit
+.env
+*.key
+
+# Kaggle competition dataset (download separately; do not commit)
+defence-rag-procurement-policy-reasoning-challenge/
+
+# Index artifacts (regenerable)
+index/*
+!index/.gitkeep
+
+# Predictions / eval outputs (regenerable)
+predictions.csv
+eval_results.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
